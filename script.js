@@ -111,3 +111,4 @@ document.addEventListener('click',e=>{
 document.addEventListener('toggle',e=>{const d=e.target;if(d.tagName!=='DETAILS'||!d.open)return;$$('.panel details').forEach(x=>{if(x!==d)x.open=false})},true);
 window.addEventListener('resize',fit);
 sync();lista('exp');lista('utb');render();
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
