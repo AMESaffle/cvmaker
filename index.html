@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV-verktyg</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<aside class="panel">
+<h1>CV-verktyg</h1>
+<div class="actions"><button id="print" type="button">Spara som PDF</button><button id="tom" type="button" class="ghost">Töm alla fält</button></div>
+<details><summary>Utseende</summary>
+<div class="seg">
+<label><input type="radio" name="stil" value="klassisk"><span>Klassisk</span></label>
+<label><input type="radio" name="stil" value="modern"><span>Modern</span></label>
+<label><input type="radio" name="stil" value="tidslinje"><span>Tidslinje</span></label>
+</div>
+<label>Färg</label>
+<div id="farger" class="farger"><input type="color" data-f="farg" aria-label="Egen färg"></div>
+<label class="chk"><input type="checkbox" data-f="kompakt"> Kompakt läge (tätare rader)</label>
+<label class="chk"><input type="checkbox" data-f="smalBoard"> Smalare toppboard</label>
+<label>Sidomarginal i CV:t: <output id="marg-ut"></output> mm<input type="range" min="4" max="20" step="1" data-f="marg"></label>
+<label>Typsnitt
+<select data-f="font"><option value="serif">Serif (Georgia)</option><option value="sans">Sans-serif</option><option value="human">Mjuk sans-serif</option></select></label>
+<label>Teckenstorlek: <output id="fs-ut"></output> %<input type="range" min="80" max="130" step="5" data-f="fs"></label>
+<label>Avstånd mellan avsnitt: +<output id="gap-ut"></output> mm<input type="range" min="0" max="12" step="1" data-f="gap"></label>
+</details>
+<details open><summary>Personuppgifter</summary>
+<label>Foto<input id="foto-input" type="file" accept="image/*"></label>
+<div class="foto-actions"><button id="ta-bort-foto" type="button" class="ghost">Ta bort foto</button></div>
+<label>Namn<input data-f="namn"></label>
+<label>Yrkestitel<input data-f="titel"></label>
+<label>E-post<input data-f="epost" type="email"></label>
+<label>Telefon<input data-f="tel"></label>
+<label>Ort<input data-f="ort"></label>
+<label>Profil (kort om dig)<textarea data-f="profil"></textarea></label>
+<label class="chk"><input type="checkbox" data-f="profilSidospalt"> Profil i vänsterspalt (under kontakt)</label>
+</details>
+<details><summary>Arbetslivserfarenhet</summary><div id="exp-list"></div><button type="button" class="ghost" data-add="exp">Lägg till jobb</button><button type="button" class="ghost" data-sort="exp">Sortera nyast först</button></details>
+<details><summary>Utbildning</summary><div id="utb-list"></div><button type="button" class="ghost" data-add="utb">Lägg till utbildning</button><button type="button" class="ghost" data-sort="utb">Sortera nyast först</button></details>
+<details><summary>Övrigt</summary>
+<label>Kompetenser (en per rad)<textarea data-f="komp"></textarea></label>
+<label>Språk (en per rad)<textarea data-f="sprak"></textarea></label>
+<label>Körkort<input data-f="kort"></label>
+<label>Referenser<textarea data-f="ref" placeholder="Lämnas på begäran"></textarea></label>
+</details>
+</aside>
+<main class="preview"><article id="cv" class="cv"></article></main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
