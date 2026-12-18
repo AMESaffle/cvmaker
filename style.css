@@ -101,6 +101,16 @@ textarea{min-height:64px;resize:vertical}
 .rad-knappar button{margin:0;padding:4px 10px;font-size:13px}
 details>button.ghost{margin:4px 6px 0 0}
 input[type=range]{padding:0;border:0;background:none}
+.not{font-size:13px;line-height:1.4;margin:6px 0}
+#backup-info,#cv-status{font-weight:600}
+.not:empty{display:none}
+.actions{flex-wrap:wrap}
+.bibliotek{padding-bottom:6px;margin-bottom:6px}
+.bibliotek select{font-weight:600}
+.stil-modern .head{position:relative;overflow:hidden}
+.head>.monster{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.monster *{vector-effect:non-scaling-stroke}
+.stil-modern .head>:not(.monster){position:relative;z-index:1}
 .cv.stil-modern .head,.cv.stil-modern .side,.cv.stil-modern .main{padding-left:var(--mx,10mm)!important;padding-right:var(--mx,10mm)!important}
 @media(max-width:900px){.app{display:block}.panel{height:auto;position:static}}
 @media print{@page{size:A4;margin:0}html,body{height:auto;background:#fff}.panel{display:none}.app{display:block;min-height:0}.preview{padding:0;display:block}.cv{zoom:1!important;box-shadow:none;min-height:296mm;padding-bottom:0;height:auto;overflow:visible;break-inside:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}.stil-modern .cols,.stil-modern .side,.stil-modern .main{height:auto;overflow:visible;break-inside:auto}.cv.stil-modern .side,.cv.stil-modern .main{padding-bottom:4mm!important}}

@@ -14,6 +14,11 @@
 <div class="app">
 <aside class="panel">
 <h1>CV-verktyg</h1>
+<div class="bibliotek">
+<label>Mina CV <span id="cv-antal"></span><select id="cv-val" aria-label="Välj CV"></select></label>
+<div class="actions"><button type="button" id="cv-ny">Nytt CV</button><button type="button" id="cv-kopia" class="ghost">Duplicera</button><button type="button" id="cv-ta-bort" class="ghost">Ta bort CV</button></div>
+<p id="cv-status" class="not" role="status"></p>
+</div>
 <div class="actions"><button id="print" type="button">Spara som PDF</button><button id="tom" type="button" class="ghost">Töm alla fält</button></div>
 <details><summary>Utseende</summary>
 <div class="seg">
@@ -30,6 +35,10 @@
 <select data-f="font"><option value="serif">Serif (Georgia)</option><option value="sans">Sans-serif</option><option value="human">Mjuk sans-serif</option></select></label>
 <label>Teckenstorlek: <output id="fs-ut"></output> %<input type="range" min="80" max="130" step="5" data-f="fs"></label>
 <label>Avstånd mellan avsnitt: +<output id="gap-ut"></output> mm<input type="range" min="0" max="12" step="1" data-f="gap"></label>
+<label>Mönster i toppen (syns i Modern)
+<select data-f="monster"><option value="inget">Inget</option><option value="kors">Korslinjer</option><option value="ringar">Ringar</option><option value="prickar">Prickar</option><option value="vagor">Vågor</option><option value="natverk">Nätverk</option><option value="bland">Blandat</option></select></label>
+<div class="actions"><button type="button" id="monster-slumpa" class="ghost">Slumpa mönster</button></div>
+<label>Mönstrets synlighet: <output id="mon-ut"></output> %<input type="range" min="5" max="60" step="5" data-f="monsterSyn"></label>
 </details>
 <details open><summary>Personuppgifter</summary>
 <label>Foto<input id="foto-input" type="file" accept="image/*"></label>
@@ -49,6 +58,12 @@
 <label>Språk (en per rad)<textarea data-f="sprak"></textarea></label>
 <label>Körkort<input data-f="kort"></label>
 <label>Referenser<textarea data-f="ref" placeholder="Lämnas på begäran"></textarea></label>
+</details>
+<details><summary>Säkerhetskopia</summary>
+<p class="not">Alla dina CV sparas bara i webbläsaren och försvinner om webbläsardata rensas eller appen tas bort. Säkerhetskopian sparar hela biblioteket i en fil som också kan läsas in på en annan dator. Filen innehåller personuppgifter.</p>
+<div class="actions"><button type="button" id="backup-ut">Spara säkerhetskopia (alla CV)</button><button type="button" id="backup-in-knapp" class="ghost">Läs in kopia (ersätter alla)…</button><button type="button" id="backup-slaihop" class="ghost">Lägg till CV från fil…</button></div>
+<input type="file" id="backup-in" accept=".json,application/json" hidden>
+<p id="backup-info" class="not" role="status"></p>
 </details>
 </aside>
 <main class="preview"><article id="cv" class="cv"></article></main>
